@@ -6,7 +6,7 @@
   "records": {
     ".nextcloud-version": "35.0.3"
   },
-  "source_digest": "sha256:5d7ed8d2386271aab7bf76cee9401b6dfd32d3cd03784d90fc52d3c019ff3937",
+  "source_digest": "sha256:ad2657b20c9bdd169f33478b3f48e5064ffcbae64e572938545780adf88aa330",
   "target": "nextcloud",
   "versions": {
     "main": "35.0.3"
