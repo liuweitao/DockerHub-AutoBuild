@@ -9,7 +9,7 @@
   "records": {
     ".realm-version": "2.9.6"
   },
-  "source_digest": "sha256:fab2c82b8b2cfbc1ffbc9ef3cbbdb5eb790753cf09e7282bb046dfcd4e6616eb",
+  "source_digest": "sha256:a04289c2fe12e1d9f6f17a802cf79c622a65aa7b3803597a101cc5a98ebdb1f5",
   "target": "realm",
   "versions": {
     "main": "2.9.6"
