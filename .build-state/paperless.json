@@ -6,7 +6,7 @@
   "records": {
     ".paperless-version": "3.5.1"
   },
-  "source_digest": "sha256:1991c42300f7a83271332a11cdaf1cb7509a43b976714d402e24d2f512e36b53",
+  "source_digest": "sha256:41910afb37fa1e89b9bcf65eb668c09ef02f35b26057ad5de5f79ac580de3fa0",
   "target": "paperless",
   "versions": {
     "main": "3.5.1"
