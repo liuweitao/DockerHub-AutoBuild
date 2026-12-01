@@ -4,7 +4,7 @@
     "alpine:latest": "alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
   },
   "records": {},
-  "source_digest": "sha256:f13d6607b6354aea1ac1b6e02a8c85ac688e2231db71e58055057182e83a38b0",
+  "source_digest": "sha256:77fffb5a5c5a894d394db34fd0cf0febbc6bf6a2927c6fd2e4509fe1c9c8360b",
   "target": "adb",
   "versions": {}
 }
