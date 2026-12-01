@@ -1,12 +1,12 @@
 {
   "assets": {},
   "images": {
-    "nextcloud:35.0.3": "nextcloud:35.0.3@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42"
+    "nextcloud:35.0.3": "nextcloud:35.0.3@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f"
   },
   "records": {
     ".nextcloud-version": "35.0.3"
   },
-  "source_digest": "sha256:57ad276a5894c01b2e312e85acb9edb2a11da1e12eb860794a7170b8487612c9",
+  "source_digest": "sha256:5d7ed8d2386271aab7bf76cee9401b6dfd32d3cd03784d90fc52d3c019ff3937",
   "target": "nextcloud",
   "versions": {
     "main": "35.0.3"
