@@ -9,7 +9,7 @@
   "records": {
     ".coredns-version": "1.15.0"
   },
-  "source_digest": "sha256:6bd7ddfa224bca658c4a623ea4cd9d1d9fc3055597113fb1387cebe00ac3527d",
+  "source_digest": "sha256:78ad1be04a44dad4bdf43ff285a7832a16c39cb4879f83aab404a704080af28e",
   "target": "coredns",
   "versions": {
     "main": "1.15.0"
