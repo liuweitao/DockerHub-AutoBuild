@@ -15,8 +15,9 @@ case "$profile" in
     ;;
   webdav)
     password_hash=$("${run[@]}" --entrypoint caddy "$image" hash-password --plaintext ci-example-password)
+    # The DNS module validates the token format during provisioning. This check runs offline.
     "${run[@]}" --entrypoint caddy \
-      -e CLOUDFLARE_API_TOKEN=ci-example-token -e WEBDAV_USERNAME=ci \
+      -e CLOUDFLARE_API_TOKEN=0000000000000000000000000000000000000000 -e WEBDAV_USERNAME=ci \
       -e "WEBDAV_PASSWORD_HASH=$password_hash" \
       -v "$root/caddy/variants/webdav/Caddyfile:/etc/caddy/Caddyfile:ro" \
       "$image" validate --config /etc/caddy/Caddyfile --adapter caddyfile

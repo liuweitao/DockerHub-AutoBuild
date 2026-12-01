@@ -1,32 +1,31 @@
 {
-    # Global options
-    admin off
-    persist_config off
+	admin off
+	persist_config off
 }
 
 :80 {
-  respond "Hello, world!"
+	respond "Hello, world!"
 }
 
 example.com {
-  tls {
-    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
-  }
-  respond "Hello from example.com!"
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+	respond "Hello from example.com!"
 }
 
 # WebDAV configuration
 # Replace 'yourdomain.com' with your actual domain.
 yourdomain.com {
-  redir /webdav /webdav/ 308
+	redir /webdav /webdav/ 308
 
-  route /webdav/* {
-    basic_auth {
-      {$WEBDAV_USERNAME} {$WEBDAV_PASSWORD_HASH}
-    }
-    webdav {
-      root /srv/webdav
-      prefix /webdav
-    }
-  }
+	route /webdav/* {
+		basic_auth {
+			{$WEBDAV_USERNAME} {$WEBDAV_PASSWORD_HASH}
+		}
+		webdav {
+			root /srv/webdav
+			prefix /webdav
+		}
+	}
 }
