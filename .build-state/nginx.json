@@ -7,7 +7,7 @@
     ".nginx-digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
     ".nginx-version": "stable-alpine3.24"
   },
-  "source_digest": "sha256:193c702796215f40de2001d5f84025bedb9c653568baf0159282c4a6ba495eb8",
+  "source_digest": "sha256:a0092653a08d93b9a3d4cd49f60932ebdbcbec80f8353ed39f8717f2122586ad",
   "target": "nginx",
   "versions": {
     "main": "stable-alpine3.24"
