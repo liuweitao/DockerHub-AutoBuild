@@ -10,7 +10,7 @@
   "records": {
     ".xray-version": "26.11.9"
   },
-  "source_digest": "sha256:7824343079333ce00f61cb53a5171c12e1a14e086ad703e3e56aa89d6f636065",
+  "source_digest": "sha256:845d6c1a2be87e7c151b9d034cde1560b56212d7323025bc525171830355583f",
   "target": "xray",
   "versions": {
     "main": "26.11.9",
