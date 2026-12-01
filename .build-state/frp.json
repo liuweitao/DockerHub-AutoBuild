@@ -10,7 +10,7 @@
   "records": {
     ".frp-version": "0.72.0"
   },
-  "source_digest": "sha256:272780eeefbdcb121ca0ad8761c8ab41831e424bbc51b198c86fc5d029d63213",
+  "source_digest": "sha256:3bce786cd454d5308a17d2e13fe9dedd5b74dd0d10b33a7e2f6d559d8419d0ca",
   "target": "frp",
   "versions": {
     "main": "0.72.0"
