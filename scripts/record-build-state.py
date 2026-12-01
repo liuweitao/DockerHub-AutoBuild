@@ -12,7 +12,7 @@ def git(*args, check=True):
     return subprocess.run(['git', *args], check=check)
 
 
-def record(state):
+def record(state, branch='master'):
     target = state['target']
     if not re.fullmatch(r'[a-z0-9]+', target):
         raise ValueError('Invalid build target')
@@ -33,8 +33,8 @@ def record(state):
         return
     git('commit', '-m', f'Update published {target} upstream state')
     for attempt in range(5):
-        git('pull', '--rebase', 'origin', 'master')
-        if git('push', 'origin', 'HEAD:master', check=False).returncode == 0:
+        git('pull', '--rebase', 'origin', branch)
+        if git('push', 'origin', f'HEAD:refs/heads/{branch}', check=False).returncode == 0:
             return
         if attempt < 4:
             time.sleep(2 ** attempt)
@@ -42,4 +42,4 @@ def record(state):
 
 
 if __name__ == '__main__':
-    record(json.loads(os.environ['BUILD_STATE']))
+    record(json.loads(os.environ['BUILD_STATE']), os.environ['PUBLISH_BRANCH'])

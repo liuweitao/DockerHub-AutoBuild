@@ -32,6 +32,31 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(image, 'php:' + version + '@' + DIGEST)
         self.assertEqual(get.call_count, 2)
 
+    def test_selects_highest_matching_version_when_multiple_pages_match(self):
+        next_url = 'https://hub.docker.com/v2/repositories/library/caddy/tags?page=2'
+        with patch.object(upstream, 'pin_image', return_value='caddy:latest@' + DIGEST), \
+             patch.object(upstream, 'get_json', side_effect=[
+                 {'results': [{'name': '2.11.9', 'digest': DIGEST}], 'next': next_url},
+                 {'results': [{'name': '2.11.10', 'digest': DIGEST},
+                              {'name': '2.11.11', 'digest': OTHER}]}]):
+            version, image = upstream.stable_tag('caddy', 'latest', r'\d+\.\d+\.\d+')
+        self.assertEqual(version, '2.11.10')
+        self.assertEqual(image, 'caddy:2.11.10@' + DIGEST)
+
+    def test_docker_hub_authenticates_only_beyond_the_anonymous_page_limit(self):
+        prefix = 'https://hub.docker.com/v2/repositories/library/nextcloud/tags'
+        pages = [{'results': [], 'next': f'{prefix}?page={number}'} for number in range(2, 12)]
+        pages += [{'results': [{'name': '35.0.3', 'digest': DIGEST}]}]
+        headers = {'Authorization': 'Bearer test-token'}
+        with patch.object(upstream, 'pin_image', return_value='nextcloud:latest@' + DIGEST), \
+             patch.object(upstream, 'get_json', side_effect=pages) as get, \
+             patch.object(upstream, 'docker_hub_headers', return_value=headers) as login:
+            version, _ = upstream.stable_tag('nextcloud', 'latest', r'\d+\.\d+\.\d+')
+        self.assertEqual(version, '35.0.3')
+        self.assertEqual(len(get.call_args_list[-2].args), 1)
+        get.assert_called_with(prefix + '?page=11', headers)
+        login.assert_called_once_with()
+
     def test_php8_resolves_alias_by_amd64_when_index_digests_differ(self):
         amd64 = {'os': 'linux', 'architecture': 'amd64', 'digest': 'sha256:' + 'c' * 64}
         arm64 = {'os': 'linux', 'architecture': 'arm64', 'digest': 'sha256:' + 'd' * 64}
@@ -42,7 +67,7 @@ class SelectionTests(unittest.TestCase):
                         'images': [{**amd64, 'digest': 'sha256:' + 'f' * 64}, arm64]}
         url = 'https://hub.docker.com/v2/repositories/library/php/tags'
         metadata = {url + '/8-fpm-alpine': alias,
-                    url + '?page_size=100': {'results': [other_alpine, alias, versioned]},
+                    url + '?page_size=100&name=fpm-alpine': {'results': [other_alpine, alias, versioned]},
                     'https://hub.docker.com/v2/repositories/library/composer/tags/2': {'digest': DIGEST}}
         with patch.object(upstream, 'get_json', side_effect=metadata.__getitem__), \
              patch.object(upstream, 'read_version', return_value='8.5.12-fpm-alpine3.24'), \

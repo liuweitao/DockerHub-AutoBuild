@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'coredns/**'
+      - 'coredns/Dockerfile'
+      - 'coredns/Dockerfile.dockerignore'
+      - 'coredns/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-coredns-docker.yml'
   schedule:

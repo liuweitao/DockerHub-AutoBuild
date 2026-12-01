@@ -16,25 +16,17 @@ example.com {
 }
 
 # WebDAV configuration
-# Replace 'yourdomain.com' with your actual domain or remove if not using a specific domain for WebDAV
-yourdomain.com/webdav/* {
-  # Optional: Basic authentication
-  # basic_auth {
-  #   username $2a$14$example-hash # replace with the output of: caddy hash-password
-  # }
+# Replace 'yourdomain.com' with your actual domain.
+yourdomain.com {
+  redir /webdav /webdav/ 308
 
-  webdav {
-    root /srv/webdav
-    prefix /webdav
+  route /webdav/* {
+    basic_auth {
+      {$WEBDAV_USERNAME} {$WEBDAV_PASSWORD_HASH}
+    }
+    webdav {
+      root /srv/webdav
+      prefix /webdav
+    }
   }
 }
-
-# If you want WebDAV on a specific port without a domain
-# :2015 {
-#   route /webdav/* {
-#     webdav {
-#       root /srv/webdav
-#       prefix /webdav
-#     }
-#   }
-# }

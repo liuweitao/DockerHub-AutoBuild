@@ -27,6 +27,15 @@ WORKFLOW_FILES = {
     'paperless': 'build-paperless-ngx-docker.yml', 'phpcms': 'build-phpcms-docker.yml',
     'realm': 'build-realm-docker.yml', 'xray': 'build-xray-docker.yml',
 }
+IMAGE_FILES = {
+    'adb': ('adb/entrypoint.sh',),
+    'caddy': ('caddy/build-caddy.sh',),
+    'endlessh': ('endlessh/endlessh_config',),
+    'nginx': ('laravel/nginx/default.conf',),
+    'php74': ('php/common',),
+    'phpcms': ('php/common', 'php/phpcms/www.conf'),
+    'xray': ('xray/build-xray.sh',),
+}
 
 
 def source_digest(target, builds):
@@ -38,13 +47,11 @@ def source_digest(target, builds):
     paths = {'.dockerignore', '.gitattributes', 'scripts', 'tests',
              '.github/workflows/build-images.yml',
              '.github/workflows/' + WORKFLOW_FILES[target]}
-    for build in builds:
-        paths.add(Path(build['file']).as_posix())
-        if Path(build['context']) == Path('.'):
-            # Legacy PHP builds use root context to COPY shared backport sources.
-            paths.update({Path(build['file']).parent.as_posix(), 'php/common'})
-        else:
-            paths.add(Path(build['context']).as_posix())
+    paths.update(IMAGE_FILES.get(target, ()))
+    paths.update(Path(build['file']).as_posix() for build in builds)
+    # Dockerfile-specific ignore files take precedence over context ignore files.
+    paths.update(Path(build['file']).as_posix() + '.dockerignore' for build in builds)
+    paths.update((Path(build['context']) / '.dockerignore').as_posix() for build in builds)
     tree = subprocess.check_output(
         ['git', 'ls-tree', '-rz', '--full-tree', 'HEAD', '--', *sorted(paths)])
     if not tree:
@@ -52,13 +59,13 @@ def source_digest(target, builds):
     return 'sha256:' + hashlib.sha256(b'build-sources-v1\0' + tree).hexdigest()
 
 
-def request(url, headers=None):
+def request(url, headers=None, data=None):
     headers = {'User-Agent': 'DockerHub-AutoBuild', **(headers or {})}
     if url.startswith('https://api.github.com/') and os.environ.get('GH_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45) as response:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=45) as response:
                 return response.read(), response.headers
         except urllib.error.HTTPError as error:
             if error.code not in (403, 408, 429, 500, 502, 503, 504) or attempt == 3:
@@ -71,6 +78,17 @@ def request(url, headers=None):
 
 def get_json(url, headers=None):
     return json.loads(request(url, headers)[0])
+
+
+def docker_hub_headers():
+    user = os.environ.get('DOCKERHUB_USERNAME')
+    secret = os.environ.get('DOCKERHUB_TOKEN')
+    if not user or not secret:
+        raise ValueError('Docker Hub credentials are required to read beyond 1,000 tags')
+    body, _ = request('https://hub.docker.com/v2/auth/token',
+                      {'Content-Type': 'application/json'},
+                      json.dumps({'identifier': user, 'secret': secret}).encode())
+    return {'Authorization': 'Bearer ' + json.loads(body)['access_token']}
 
 
 def valid_digest(value):
@@ -110,7 +128,7 @@ def platform_digests(tag, platforms):
     return tuple(digests)
 
 
-def stable_tag(repository, alias, pattern, platforms=()):
+def stable_tag(repository, alias, pattern, platforms=(), name_filter=''):
     """The official moving alias selects the channel; pages only identify its version."""
     pinned = pin_image(f'{repository}:{alias}')
     digest = pinned.rsplit('@', 1)[1]
@@ -120,23 +138,31 @@ def stable_tag(repository, alias, pattern, platforms=()):
         if metadata.get('digest') != digest:
             raise ValueError(f'Official {repository}:{alias} changed during resolution; retry')
         alias_platforms = platform_digests(metadata, platforms)
-    url = f'https://hub.docker.com/v2/repositories/library/{repository}/tags?page_size=100'
-    # Hub sorts by update time, not software version. Follow every required page.
+    query = {'page_size': 100}
+    if name_filter:
+        query['name'] = name_filter
+    url = f'https://hub.docker.com/v2/repositories/library/{repository}/tags?' + urllib.parse.urlencode(query)
+    # Hub sorts by update time, so even after a match later pages may contain a newer version.
+    matches = []
+    headers = None
+    page = 1
     while url:
         if not url.startswith('https://hub.docker.com/v2/repositories/'):
             raise ValueError('Unexpected Docker Hub pagination URL')
-        payload = get_json(url)
-        matches = [tag for tag in payload['results']
-                   if re.fullmatch(pattern, tag['name']) and
-                   (tag.get('digest') == digest or
-                    (alias_platforms is not None and platform_digests(tag, platforms) == alias_platforms))]
-        if matches:
-            tag = max(matches, key=lambda tag: version_key(tag['name']))
-            version = tag['name']
-            # Alias indexes can include extra architectures. Pin the selected
-            # version's own index after verifying every platform we consume.
-            return version, f'{repository}:{version}@{valid_digest(tag.get("digest"))}'
+        if page == 11:
+            headers = docker_hub_headers()
+        payload = get_json(url, headers) if headers else get_json(url)
+        matches.extend(tag for tag in payload['results']
+                       if re.fullmatch(pattern, tag['name']) and
+                       (tag.get('digest') == digest or
+                        (alias_platforms is not None and platform_digests(tag, platforms) == alias_platforms)))
         url = payload.get('next')
+        page += 1
+    if matches:
+        best = max(matches, key=lambda tag: version_key(tag['name']))
+        version = best['name']
+        # A version index may differ from the alias while sharing its required platform images.
+        return version, f'{repository}:{version}@{valid_digest(best.get("digest"))}'
     raise ValueError(f'No versioned tag matches official {repository}:{alias}; retry after upstream publication')
 
 
@@ -191,10 +217,10 @@ def resolve(target, requested=''):
 
     amd64 = 'linux/amd64'
 
-    def add(name, context, tags, args=None, platforms=amd64, validate=''):
+    def add(name, context, tags, args=None, platforms=amd64, validate='', config=''):
         builds.append({'name': name, 'context': context, 'file': context + '/Dockerfile',
                        'tags': '\n'.join(tags), 'args': '\n'.join(f'{k}={v}' for k, v in (args or {}).items()),
-                       'platforms': platforms, 'validate': validate})
+                       'platforms': platforms, 'validate': validate, 'config': config})
 
     three = 'linux/amd64,linux/arm64,linux/arm/v7'
     two = 'linux/amd64,linux/arm64'
@@ -213,9 +239,10 @@ def resolve(target, requested=''):
         if target == 'caddy':
             version, base = stable_tag(repository, alias, pattern, platforms=three.split(','))
         elif target in ('php8', 'nextcloud'):
-            version, base = stable_tag(repository, alias, pattern, platforms=(amd64,))
+            version, base = stable_tag(repository, alias, pattern, platforms=(amd64,),
+                                       name_filter='fpm-alpine' if target == 'php8' else '')
         else:
-            version, base = stable_tag(repository, alias, pattern)
+            version, base = stable_tag(repository, alias, pattern, name_filter='stable-alpine')
         prevent_downgrade(version, read_version(version_file))
         state['versions']['main'] = version
         state['images'][repository + ':' + version] = base
@@ -246,7 +273,8 @@ def resolve(target, requested=''):
                 args = {**common, 'CADDY_MODULES': module}
                 if variant == 'naive':
                     args['CADDY_NAIVE_VERSION'] = state['versions']['naive']
-                add('caddy-' + variant, './caddy', [version, 'latest'], args, three)
+                add('caddy-' + variant, './caddy', [version, 'latest'], args, three,
+                    config='webdav' if variant == 'webdav' else '')
     elif target in ('php74', 'phpcms'):
         args = {'PHP_IMAGE': image('php:7.4.33-fpm-alpine3.16'), 'UID': 1000, 'GID': 1000}
         if target == 'php74':
@@ -285,7 +313,7 @@ def resolve(target, requested=''):
             state['assets'][name + '.dat'] = digest.removeprefix('sha256:')
             args[name.upper() + '_URL'] = url
             args[name.upper() + '_SHA256'] = state['assets'][name + '.dat']
-        add('xray', './xray', [version] + (['latest'] if publish_latest else []), args, three)
+        add('xray', './xray', [version] + (['latest'] if publish_latest else []), args, three, config='xray')
     elif target == 'paperless':
         released = release('paperless-ngx/paperless-ngx')
         version = released['tag_name'].removeprefix('v')
@@ -322,9 +350,10 @@ def resolve(target, requested=''):
             args.update(VERSION=version, ALPINE_IMAGE=image('alpine:latest'))
         if target == 'frp':
             for kind in ('s', 'c'):
-                add('frp' + kind, './frp', tags, {**args, 'TYPE': kind}, three)
+                add('frp' + kind, './frp', tags, {**args, 'TYPE': kind}, three, config='frp' + kind)
         else:
-            add(target, './' + target, tags, args, two if target in ('coredns', 'realm') else three)
+            add(target, './' + target, tags, args, two if target in ('coredns', 'realm') else three,
+                config='coredns' if target == 'coredns' else '')
     # State describes inputs only; never write it until every selected image publishes.
     state['source_digest'] = source_digest(target, builds)
     return state, builds, publish_latest

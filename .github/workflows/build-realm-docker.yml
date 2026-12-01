@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'realm/**'
+      - 'realm/Dockerfile'
+      - 'realm/Dockerfile.dockerignore'
+      - 'realm/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-realm-docker.yml'
   schedule:

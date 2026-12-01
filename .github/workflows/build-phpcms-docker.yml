@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'php/phpcms/**'
+      - 'php/phpcms/Dockerfile'
+      - 'php/phpcms/Dockerfile.dockerignore'
+      - 'php/phpcms/www.conf'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-phpcms-docker.yml'
       - 'php/common/**'

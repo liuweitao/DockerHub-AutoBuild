@@ -4,10 +4,14 @@ on:
   push:
     branches: [master]
     paths:
-      - 'endlessh/**'
+      - 'endlessh/Dockerfile'
+      - 'endlessh/Dockerfile.dockerignore'
+      - 'endlessh/.dockerignore'
+      - 'endlessh/endlessh_config'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-endlessh-docker.yml'
   schedule:

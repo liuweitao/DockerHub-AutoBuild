@@ -4,10 +4,14 @@ on:
   push:
     branches: [master]
     paths:
-      - 'adb/**'
+      - 'adb/Dockerfile'
+      - 'adb/Dockerfile.dockerignore'
+      - 'adb/.dockerignore'
+      - 'adb/entrypoint.sh'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-adb-docker.yml'
   schedule:

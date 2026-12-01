@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'frp/**'
+      - 'frp/Dockerfile'
+      - 'frp/Dockerfile.dockerignore'
+      - 'frp/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-frp-docker.yml'
   schedule:

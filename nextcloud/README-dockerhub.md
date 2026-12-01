@@ -32,7 +32,7 @@ services:
     restart: always
 
   db:
-    image: mariadb:10.5
+    image: mariadb:11.8
     command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
     volumes:
       - ./db:/var/lib/mysql
@@ -81,6 +81,7 @@ docker compose logs -f
 ## 注意事项
 
 - 请确保在生产环境中更改所有的默认密码。
+- 旧版 MariaDB 10.5 部署应先停止 Nextcloud 写入，导出数据库并备份数据目录。用新的空数据目录启动 MariaDB 11.8，导入后验证 Nextcloud，再处理旧目录。保留旧镜像和备份以便回滚。
 - 考虑使用 HTTPS 来加强安全性。
 - 定期备份你的数据。
 

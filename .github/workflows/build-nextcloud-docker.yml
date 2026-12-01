@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'nextcloud/**'
+      - 'nextcloud/Dockerfile'
+      - 'nextcloud/Dockerfile.dockerignore'
+      - 'nextcloud/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-nextcloud-docker.yml'
   schedule:

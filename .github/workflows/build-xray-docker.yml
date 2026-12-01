@@ -4,10 +4,14 @@ on:
   push:
     branches: [master]
     paths:
-      - 'xray/**'
+      - 'xray/Dockerfile'
+      - 'xray/Dockerfile.dockerignore'
+      - 'xray/.dockerignore'
+      - 'xray/build-xray.sh'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-xray-docker.yml'
   schedule:

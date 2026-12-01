@@ -6,13 +6,15 @@
 
 ## 快速开始
 
+将 Caddyfile 中的 `yourdomain.com` 改为你的域名。运行 `docker run --rm -it --entrypoint caddy liuweitao/caddy-webdav:latest hash-password` 生成密码哈希，并在 Compose 同目录的 `.env` 中设置 `WEBDAV_USERNAME` 和 `WEBDAV_PASSWORD_HASH`。用单引号包住哈希值以保留其中的 `$`。
+
 ```bash
 docker run -d --network host \
-  -v ./Caddyfile:/etc/caddy/Caddyfile \
+  -e WEBDAV_USERNAME -e WEBDAV_PASSWORD_HASH -e CLOUDFLARE_API_TOKEN \
+  -v ./Caddyfile:/etc/caddy/Caddyfile:ro \
   -v ./data:/data \
   -v ./config:/config \
   -v ./webdav_data:/srv/webdav \
-  -e CLOUDFLARE_API_TOKEN=your_cloudflare_api_token \
   liuweitao/caddy-webdav:latest
 ```
 
@@ -24,16 +26,18 @@ services:
     image: liuweitao/caddy-webdav:latest
     network_mode: host
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data:/data
       - ./config:/config
       - ./webdav_data:/srv/webdav
     environment:
-      - CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      WEBDAV_USERNAME: ${WEBDAV_USERNAME:?Set WEBDAV_USERNAME}
+      WEBDAV_PASSWORD_HASH: ${WEBDAV_PASSWORD_HASH:?Set WEBDAV_PASSWORD_HASH}
     restart: unless-stopped
 ```
 
-如果不使用 Cloudflare DNS，可以删除 `environment` 配置。
+使用 `docker run` 时，先在当前 Shell 中导出变量，再通过 `-e WEBDAV_USERNAME -e WEBDAV_PASSWORD_HASH` 传入。若使用 Cloudflare DNS，也传入 `-e CLOUDFLARE_API_TOKEN`。
 
 ## 注意事项
 

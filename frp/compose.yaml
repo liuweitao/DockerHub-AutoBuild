@@ -3,7 +3,7 @@ services:
     image: liuweitao/frps:latest
     ports:
       - "7000:7000"
-      - "7500:7500"
+      - "6000:6000"
     volumes:
       - ./frps.toml:/etc/frp/config.toml:ro
     restart: always

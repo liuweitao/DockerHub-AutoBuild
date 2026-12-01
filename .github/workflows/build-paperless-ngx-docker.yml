@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'paperless-ngx/**'
+      - 'paperless-ngx/Dockerfile'
+      - 'paperless-ngx/Dockerfile.dockerignore'
+      - 'paperless-ngx/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-paperless-ngx-docker.yml'
   schedule:

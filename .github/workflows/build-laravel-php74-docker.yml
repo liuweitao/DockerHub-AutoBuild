@@ -4,10 +4,12 @@ on:
   push:
     branches: [master]
     paths:
-      - 'laravel/php7.4/**'
+      - 'laravel/php7.4/Dockerfile'
+      - 'laravel/php7.4/Dockerfile.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-laravel-php74-docker.yml'
       - 'php/common/**'

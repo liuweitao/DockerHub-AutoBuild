@@ -4,10 +4,14 @@ on:
   push:
     branches: [master]
     paths:
-      - 'laravel/nginx/**'
+      - 'laravel/nginx/Dockerfile'
+      - 'laravel/nginx/Dockerfile.dockerignore'
+      - 'laravel/nginx/.dockerignore'
+      - 'laravel/nginx/default.conf'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-laravel-nginx-docker.yml'
   schedule:

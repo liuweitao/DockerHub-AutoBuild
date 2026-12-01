@@ -12,7 +12,7 @@
 
 ### compose.yaml
 
-- frps 服务使用端口映射模式，开放了 7000 和 7500 端口。
+- frps 映射连接端口 7000 和 SSH 转发端口 6000。修改 `remotePort` 时同步修改 6000 的端口映射。
 - frpc 服务使用 host 网络模式，直接使用主机网络。
 - 两个服务都将各自的配置文件以只读方式挂载到容器中。
 
@@ -25,16 +25,18 @@ bindPort = 7000
 ### frpc.toml 示例
 
 ```toml
-server_addr = x.x.x.x
-server_port = 7000
+serverAddr = "127.0.0.1"
+serverPort = 7000
 
 [[proxies]]
 name = "ssh"
 type = "tcp"
-local_ip = "127.0.0.1"
-local_port = 22
-remote_port = 6000
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = 6000
 ```
+
+示例通过 Linux 的 host 网络连接同一台主机上的 frps 和 SSH 服务。拆分部署时，将 `serverAddr` 改为 frps 的地址。
 
 ## 启动服务
 

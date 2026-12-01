@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'laravel/php8/**'
+      - 'laravel/php8/Dockerfile'
+      - 'laravel/php8/Dockerfile.dockerignore'
+      - 'laravel/php8/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-laravel-php8-docker.yml'
   schedule:

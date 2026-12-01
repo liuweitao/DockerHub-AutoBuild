@@ -13,7 +13,7 @@
 ### compose.yaml
 
 - Nextcloud 服务使用自定义镜像，并映射了 8080 端口到容器的 80 端口。
-- 使用 MariaDB 作为数据库。
+- 使用 MariaDB 11.8 作为新部署的数据库。
 - 两个服务都使用 Docker volumes 来持久化数据。
 
 ## 启动服务
@@ -49,6 +49,10 @@ docker compose logs -f
 - 请确保在生产环境中更改所有的默认密码。
 - 考虑使用 HTTPS 来加强安全性。
 - 定期备份你的数据。
+
+### 从 MariaDB 10.5 迁移
+
+已有部署先停止 Nextcloud 写入。在旧 MariaDB 实例运行时导出 Nextcloud 数据库，并备份 `./db` 和 `./nextcloud`。为 MariaDB 11.8 使用新的空数据目录，将逻辑备份导入新实例，验证 Nextcloud 和后台任务后再处理旧目录。保留旧镜像和备份以便回滚。
 
 ## PHP2Shell 安全修复（2026-10-22）
 

@@ -7,8 +7,8 @@
 使用以下命令运行 FRP 服务器端镜像：
 
 ```bash
-docker run -d -p 7000:7000 -p 7500:7500 \
-  -v ./frps.toml:/etc/frp/frps.toml:ro \
+docker run -d -p 7000:7000 -p 6000:6000 \
+  -v ./frps.toml:/etc/frp/config.toml:ro \
   liuweitao/frps:latest
 ```
 
@@ -16,7 +16,7 @@ docker run -d -p 7000:7000 -p 7500:7500 \
 
 ```bash
 docker run -d --network host \
-  -v ./frpc.toml:/etc/frp/frpc.toml:ro \
+  -v ./frpc.toml:/etc/frp/config.toml:ro \
   liuweitao/frpc:latest
 ```
 
@@ -30,22 +30,22 @@ services:
     image: liuweitao/frps:latest
     ports:
       - "7000:7000"
-      - "7500:7500"
+      - "6000:6000"
     volumes:
-      - ./frps.toml:/etc/frp/frps.toml:ro
+      - ./frps.toml:/etc/frp/config.toml:ro
     restart: always
 
   frpc:
     image: liuweitao/frpc:latest
     network_mode: host
     volumes:
-      - ./frpc.toml:/etc/frp/frpc.toml:ro
+      - ./frpc.toml:/etc/frp/config.toml:ro
     restart: always
 ```
 
 ## 配置说明
 
-- frps 服务使用端口映射模式，开放了 7000 和 7500 端口。
+- frps 映射连接端口 7000 和 SSH 转发端口 6000。修改 `remotePort` 时同步修改 6000 的端口映射。
 - frpc 服务使用 host 网络模式，直接使用主机网络。
 - 两个服务都将各自的配置文件以只读方式挂载到容器中。
 

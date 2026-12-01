@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     paths:
-      - 'naiveproxy/**'
+      - 'naiveproxy/Dockerfile'
+      - 'naiveproxy/Dockerfile.dockerignore'
+      - 'naiveproxy/.dockerignore'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-naiveproxy-docker.yml'
   schedule:

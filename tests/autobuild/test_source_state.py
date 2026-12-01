@@ -59,14 +59,16 @@ class SourceStateTests(unittest.TestCase):
     def test_unrelated_and_publication_commits_do_not_change_digest(self):
         initial = self.digest()
         for path in ('.nginx-version', '.nginx-digest', '.build-state/nginx.json',
-                     'README.md', 'caddy/Dockerfile', '.github/workflows/build-caddy-images.yml'):
+                     'README.md', 'laravel/nginx/README.md', 'laravel/nginx/compose.yaml',
+                     'caddy/Dockerfile', '.github/workflows/build-caddy-images.yml'):
             with self.subTest(path=path):
                 self.commit_file(path, 'unrelated')
                 self.assertEqual(initial, self.digest())
 
     def test_shared_and_target_inputs_change_digest(self):
         previous = self.digest()
-        for path in ('laravel/nginx/nginx.conf', 'scripts/resolve-upstream.py',
+        for path in ('laravel/nginx/default.conf', 'scripts/resolve-upstream.py',
+                     'laravel/nginx/.dockerignore', 'laravel/nginx/Dockerfile.dockerignore',
                      'tests/php/health.php', '.dockerignore', '.gitattributes',
                      '.github/workflows/build-images.yml',
                      '.github/workflows/build-laravel-nginx-docker.yml'):
@@ -75,15 +77,11 @@ class SourceStateTests(unittest.TestCase):
                 current = self.digest()
                 self.assertNotEqual(previous, current)
                 previous = current
-        self.git('mv', 'laravel/nginx/nginx.conf', 'laravel/nginx/default.conf')
-        self.git('commit', '-m', 'Rename input')
-        renamed = self.digest()
-        self.assertNotEqual(previous, renamed)
         Path('laravel/nginx/default.conf').chmod(0o755)
         self.git('add', 'laravel/nginx/default.conf')
         self.git('commit', '-m', 'Change mode')
         executable = self.digest()
-        self.assertNotEqual(renamed, executable)
+        self.assertNotEqual(previous, executable)
         self.git('rm', 'laravel/nginx/default.conf')
         self.git('commit', '-m', 'Remove input')
         self.assertNotEqual(executable, self.digest())

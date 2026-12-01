@@ -4,10 +4,14 @@ on:
   push:
     branches: [master]
     paths:
-      - 'caddy/**'
+      - 'caddy/Dockerfile'
+      - 'caddy/Dockerfile.dockerignore'
+      - 'caddy/.dockerignore'
+      - 'caddy/build-caddy.sh'
       - 'scripts/**'
       - 'tests/**'
       - '.dockerignore'
+      - '.gitattributes'
       - '.github/workflows/build-images.yml'
       - '.github/workflows/build-caddy-images.yml'
   schedule:

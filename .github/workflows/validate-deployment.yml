@@ -1,0 +1,55 @@
+name: Validate deployment examples
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '**/*.md'
+      - '**/compose.yaml'
+      - '**/Caddyfile'
+      - '**/Corefile'
+      - '**/*.toml'
+      - '**/*.env'
+      - '**/.env'
+      - 'scripts/validate-image-config.sh'
+      - '.github/workflows/validate-deployment.yml'
+  pull_request:
+    paths:
+      - '**/*.md'
+      - '**/compose.yaml'
+      - '**/Caddyfile'
+      - '**/Corefile'
+      - '**/*.toml'
+      - '**/*.env'
+      - '**/.env'
+      - 'scripts/validate-image-config.sh'
+      - '.github/workflows/validate-deployment.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate Compose examples
+        env:
+          WEBDAV_USERNAME: ci
+          WEBDAV_PASSWORD_HASH: unused-for-compose-validation
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            docker compose -f "$file" config --quiet
+          done < <(git ls-files -z '*/compose.yaml')
+      - name: Validate configurations with published images
+        run: |
+          set -euo pipefail
+          bash scripts/validate-image-config.sh frpc liuweitao/frpc:latest
+          bash scripts/validate-image-config.sh frps liuweitao/frps:latest
+          bash scripts/validate-image-config.sh webdav liuweitao/caddy-webdav:latest
+          bash scripts/validate-image-config.sh coredns liuweitao/coredns:latest

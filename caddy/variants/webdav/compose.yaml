@@ -3,10 +3,12 @@ services:
     image: liuweitao/caddy-webdav:latest
     network_mode: host
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./data:/data
       - ./config:/config
       - ./webdav_data:/srv/webdav
     environment:
-      - CLOUDFLARE_API_TOKEN=your_cloudflare_api_token
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      WEBDAV_USERNAME: ${WEBDAV_USERNAME:?Set WEBDAV_USERNAME}
+      WEBDAV_PASSWORD_HASH: ${WEBDAV_PASSWORD_HASH:?Set WEBDAV_PASSWORD_HASH}
     restart: unless-stopped
