@@ -7,7 +7,7 @@
   "records": {
     ".php8-version": "8.6.0-fpm-alpine3.24"
   },
-  "source_digest": "sha256:d9e2b3f843c9fb67b49b9669490195ca6b6d33cf6532160e3bc04ddcda77e95d",
+  "source_digest": "sha256:c2213bcb75683f324a7ee3e55c0d32c1a5f9c5453f4a11c261b585cc06117717",
   "target": "php8",
   "versions": {
     "main": "8.6.0-fpm-alpine3.24"
