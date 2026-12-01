@@ -10,7 +10,7 @@
   "records": {
     ".naiveproxy-version": "v154.0.8037.49-5"
   },
-  "source_digest": "sha256:22819d84d65ab5dcd943fe0d8cc848a2eca586469da51b28a7711f67f6dce2d1",
+  "source_digest": "sha256:e3717291347a71e271117d3e6849a630014fd637203eeac9ba6e8b3a209d0d6d",
   "target": "naiveproxy",
   "versions": {
     "main": "v154.0.8037.49-5"
