@@ -1,7 +1,7 @@
 {
   "assets": {},
   "images": {
-    "composer:2.2": "composer:2.2@sha256:c1b3e584847dd991f702ddade38fe48a08f327431673a2eb1aa5b8999765aedf",
+    "composer:2.2": "composer:2.2@sha256:d38da31dae23ff1dd62230361b013acf8e47750b18ec74b6f161b23df9f4a329",
     "php:7.4.33-fpm-alpine3.16": "php:7.4.33-fpm-alpine3.16@sha256:0aeb129a60daff2874c5c70fcd9d88cdf3015b4fb4cc7c3f1a32a21e84631036"
   },
   "records": {},
