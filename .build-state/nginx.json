@@ -1,10 +1,10 @@
 {
   "assets": {},
   "images": {
-    "nginx:stable-alpine3.24": "nginx:stable-alpine3.24@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+    "nginx:stable-alpine3.24": "nginx:stable-alpine3.24@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
   },
   "records": {
-    ".nginx-digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+    ".nginx-digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849",
     ".nginx-version": "stable-alpine3.24"
   },
   "source_digest": "sha256:97e6b3f0c410b13e7c60b73aa4d1a2644b3b196e0ac066d13969ccd0190e4b1a",
