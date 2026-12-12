@@ -1,7 +1,7 @@
 {
   "assets": {
-    "geoip.dat": "c22d18d7b09c7276b5d611241717ac7b968cd1eaaadb39ab4fbac8c43ca9d812",
-    "geosite.dat": "9a8f99b6e4691b52759f88c2cfac1329a8e0d8761ab8565889b4bb7c88fcaf58"
+    "geoip.dat": "a3ee80fa999f9d2bebfd0aa84b076ad7dad26db9b075dcf9162dfa74c311682b",
+    "geosite.dat": "9a6bd7f83cd9da385f5343bd025dbc00401b4d96447a919d69fca6fbbf35f29c"
   },
   "images": {
     "alpine:latest": "alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
@@ -14,7 +14,7 @@
   "target": "xray",
   "versions": {
     "main": "26.11.9",
-    "rules": "3c1422ba6a1347455e621bb6b8ff19b8fed4a591",
+    "rules": "bc86207bd31507df208dd1de643f7f895d3bf99f",
     "source": "676eaf66f8f05d4d558ee7a74b4736623d3feeb9"
   }
 }
