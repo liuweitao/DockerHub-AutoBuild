@@ -1,18 +1,18 @@
 {
   "assets": {
-    "frp_0.72.0_linux_amd64.tar.gz": "daf719b32ca2778770bb92955e231a07414d754378b9af328aa2642862479804",
-    "frp_0.72.0_linux_arm.tar.gz": "d0531b20c7fef4c7d2efb281931e62f0612bb7f0de62d200fa9020fd58d319ca",
-    "frp_0.72.0_linux_arm64.tar.gz": "02180b857480302fd934e9ddbd50fe2f73229f99062f88756abc6de9df5e95cf"
+    "frp_0.72.1_linux_amd64.tar.gz": "2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
+    "frp_0.72.1_linux_arm.tar.gz": "a94b9b2d1fb7e585b02fac06de99c576b54547c3cac0a1494b212fb1f87f17c7",
+    "frp_0.72.1_linux_arm64.tar.gz": "3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d"
   },
   "images": {
     "alpine:latest": "alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
   },
   "records": {
-    ".frp-version": "0.72.0"
+    ".frp-version": "0.72.1"
   },
   "source_digest": "sha256:d1c35a120fd3d5afdf7f53b64397c0d99601b2a0e805226c949e0c3530b9ea24",
   "target": "frp",
   "versions": {
-    "main": "0.72.0"
+    "main": "0.72.1"
   }
 }
