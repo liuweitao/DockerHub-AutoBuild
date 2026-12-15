@@ -1,14 +1,14 @@
 {
   "assets": {},
   "images": {
-    "ghcr.io/paperless-ngx/paperless-ngx:3.6.0": "ghcr.io/paperless-ngx/paperless-ngx:3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0"
+    "ghcr.io/paperless-ngx/paperless-ngx:3.6.1": "ghcr.io/paperless-ngx/paperless-ngx:3.6.1@sha256:8e9c6b70613bedf4c5c9cfaf651a75707261c8d6e83f43efbe7e21bd207e6056"
   },
   "records": {
-    ".paperless-version": "3.6.0"
+    ".paperless-version": "3.6.1"
   },
   "source_digest": "sha256:41910afb37fa1e89b9bcf65eb668c09ef02f35b26057ad5de5f79ac580de3fa0",
   "target": "paperless",
   "versions": {
-    "main": "3.6.0"
+    "main": "3.6.1"
   }
 }
