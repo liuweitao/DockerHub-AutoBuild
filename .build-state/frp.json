@@ -5,7 +5,7 @@
     "frp_0.72.1_linux_arm64.tar.gz": "3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d"
   },
   "images": {
-    "alpine:latest": "alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+    "alpine:latest": "alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
   },
   "records": {
     ".frp-version": "0.72.1"
