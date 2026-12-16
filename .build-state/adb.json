@@ -1,7 +1,7 @@
 {
   "assets": {},
   "images": {
-    "alpine:latest": "alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+    "alpine:latest": "alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
   },
   "records": {},
   "source_digest": "sha256:77fffb5a5c5a894d394db34fd0cf0febbc6bf6a2927c6fd2e4509fe1c9c8360b",
