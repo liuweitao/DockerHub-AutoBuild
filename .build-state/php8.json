@@ -1,15 +1,15 @@
 {
   "assets": {},
   "images": {
-    "composer:2": "composer:2@sha256:872f2298b722b665f5f3e6d8589d77fdc37f509da946e6835e59d08b86d0f9d6",
-    "php:8.6.0-fpm-alpine3.25": "php:8.6.0-fpm-alpine3.25@sha256:f17ac00fbb1e6f886abecf746a810a99c25883f7959eb6599d56431bd434c0f1"
+    "composer:2": "composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646",
+    "php:8.6.1-fpm-alpine3.25": "php:8.6.1-fpm-alpine3.25@sha256:16ae0ab4787a02eded7aaaff2d8d77ced9a44b7d78b37e313ac81c275d4653d2"
   },
   "records": {
-    ".php8-version": "8.6.0-fpm-alpine3.25"
+    ".php8-version": "8.6.1-fpm-alpine3.25"
   },
   "source_digest": "sha256:c2213bcb75683f324a7ee3e55c0d32c1a5f9c5453f4a11c261b585cc06117717",
   "target": "php8",
   "versions": {
-    "main": "8.6.0-fpm-alpine3.25"
+    "main": "8.6.1-fpm-alpine3.25"
   }
 }
