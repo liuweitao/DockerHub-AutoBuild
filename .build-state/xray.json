@@ -1,11 +1,11 @@
 {
   "assets": {
-    "geoip.dat": "06aa642e0aa4bb53f754c616a187a50c7a5a1718db209aaad154462a0257ea14",
-    "geosite.dat": "c60824784cdffc53077eb384a65016ccb0ede6cc09b3aeedea453c0adbee9b6e"
+    "geoip.dat": "6408388e5f76aca0f8965d9d50b486ade74fd7f6b42b3e40837c09bc52133ddc",
+    "geosite.dat": "a21b4da32aba9c8a1dcb071a9e6ea11c5b6970ae906b6ea6c135d9ed8e7521ce"
   },
   "images": {
     "alpine:latest": "alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
-    "golang:1.27-alpine": "golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d"
+    "golang:1.27-alpine": "golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa"
   },
   "records": {
     ".xray-version": "26.11.9"
@@ -14,7 +14,7 @@
   "target": "xray",
   "versions": {
     "main": "26.11.9",
-    "rules": "f5434c07ef196713f699f34139ba739174e96178",
+    "rules": "6f27c4588ea341f3600c592af8e2ed8a832fc09d",
     "source": "676eaf66f8f05d4d558ee7a74b4736623d3feeb9"
   }
 }
