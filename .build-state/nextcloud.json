@@ -1,7 +1,7 @@
 {
   "assets": {},
   "images": {
-    "nextcloud:35.0.4": "nextcloud:35.0.4@sha256:f062a1886476b433a7ded69f2ca1d17937ceba0f9c08476a4328f0df020428f0"
+    "nextcloud:35.0.4": "nextcloud:35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc"
   },
   "records": {
     ".nextcloud-version": "35.0.4"
